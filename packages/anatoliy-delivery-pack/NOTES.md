@@ -2,7 +2,11 @@
 
 ## A. The basic pack's run
 
-Tokens (`/usage`): · Time: · Times I stepped in:
+Tokens: 11,398 output · Time: 1m 36s · Times I stepped in: 0
+
+Sonnet 5.5 · 16 input tokens · 567,415 tokens read from cache · 41,596 written to cache
+
+I recovered the Week 1 figures from Claude Code's local logs. I counted each request once, from the first prompt through the delivery reply. This excludes follow-up questions and branch management.
 
 - What did it read? *(the tool calls in the session)* 
 - - It read the issue, the project notes and most of the app code and tests it was changing.
@@ -29,10 +33,12 @@ Tokens (`/usage`): · Time: · Times I stepped in:
 
 ## C. Plain prompt
 
-Tokens: 7.3K · Time: 1m 47s · Times I stepped in: 0
+Tokens: 7,333 output · Time: 1m 47s · Times I stepped in: 0
+
+Sonnet 5.5 · 22 input tokens · 797,080 tokens read from cache · 34,973 written to cache
 
 - What did the basic pack add, and what did it cost?
-- - Written report, extra browser tests, but costed 5% tokens overall
+  - The basic pack added a report, a verify log and two browser tests. It used 4,065 more output tokens (about 55%) and finished 11 seconds sooner. Including input and cache reads and writes, the basic pack used 620,425 tokens versus 839,408 for the plain prompt.
 
 ## D. Change log
 
@@ -171,5 +177,5 @@ Version: `0.2.11` · [Issue #11](https://github.com/ghizmo-whatson/island-hopper
 - The two sessions cost $0.17 and $1.42 ($1.59 total). The token counts add up to about 5.92M including cache reads and writes. Claude rounded the displayed counts.
 - The second session picked up my new comment and resumed at the plan. The first ledger entry missed the older replies. Claude kept it and added a correction.
 - I pushed `issue-11` with the implementation in `fd51ce2` and the evidence in `b1f591d`. All 59 unit and component tests and 11 browser tests passed. The report has 19 rows marked `Met`. AC8 and FR-5 both stayed `Not verified` because nobody ran a screen reader. Claude published the Reflection after my approval.
-- Compared with `own-pack-run-1`, this run also recorded a ledger, 28 screenshots and two videos. I don't have comparable usage figures for either week 1 run, so I can't tell whether the extra cost exceeded the difference between those runs.
+- The Week 1 logs show 15,025 output tokens for `own-pack-run-1` and 15,160 for `own-pack-run-2`, a gap of 135. Week 2 used 41,066 across both sessions, up 26,041 from the first run. That's well above the Week 1 gap. The feature also changed, so I can't attribute the full increase to the ledger, 28 screenshots and two videos.
 - I clarified the one-stop case in the issue comments. There's no distance to travel until the second stop. For the handoff, the proof note for AC8 is to check what the screen reader actually announces. My tests showed the text changing in the live region, which could still pass if the reader stayed silent.
