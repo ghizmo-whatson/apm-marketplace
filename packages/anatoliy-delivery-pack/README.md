@@ -1,44 +1,23 @@
 # anatoliy-delivery-pack
 
-A deliberately simple `/deliver-item` skill for the Cyprus AI Upskilling Program - Agentic Software Delivery. Use it to see how a pack works, then copy it and make it better.
+Two Claude Code skills for reviewing and delivering a GitHub issue.
 
-## What it does
+- [`/grill-spec <issue-number>`](.apm/skills/grill-spec/SKILL.md) checks the spec against the code and tests, asks one question at a time and proposes an update. It asks for approval before editing the issue, adding the label and posting the review.
+- [`/deliver-item <issue-number>`](.apm/skills/deliver-item/SKILL.md) creates a branch, resolves open questions, plans the work and tests the change. It commits code and tests first, then the evidence in `.verification/issue-<number>/`. It checks both commits and drafts a Reflection for approval. Pushing and opening a PR require separate permission.
 
-`/deliver-item <issue-number>` asks the agent to:
+## Install locally
 
-1. Read the GitHub issue and list its acceptance criteria.
-2. Read the project's stack adapter (`AGENTS.md`), and check that the repository is clean and its verify command passes before changing anything.
-3. Implement the issue on a new branch, with tests.
-4. Run the verify command and save the output.
-5. Write `.verification/issue-<number>/report.md`, with one row per acceptance criterion, its evidence type (test, runtime or static) and the evidence.
-6. Commit everything. It doesn't push.
-
-All of it is in one file: [`.apm/skills/deliver-item/SKILL.md`](.apm/skills/deliver-item/SKILL.md).
-
-## Install
-
-In your island-hopper fork:
+With the two repositories side by side, run this from `island-hopper`.
 
 ```sh
-apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace
-apm install anatoliy-delivery-pack@apm-marketplace --target claude
+apm install ../apm-marketplace/packages/anatoliy-delivery-pack --target claude
 ```
 
-Then start Claude Code and run `/deliver-item <issue-number>`.
+Start a fresh Claude Code session. To resume a waiting run, leave the branch and its files intact and repeat `/deliver-item` with the same issue number. The skill looks for an answer posted since the wait began. It can proceed on an assumption only if you explicitly ask.
 
-## What it needs
+## Requirements and limits
 
-- The `gh` CLI, signed in, so it can read the issue. Without it, the skill asks you to paste the issue text.
-- A repository with an `AGENTS.md` stack adapter, such as island-hopper, and the toolchain it names (for island-hopper, Node.js and the Playwright browser).
-- Permission to run `git`, `gh` and the project's commands (`npm` for island-hopper), and to edit files in the repository.
+Use APM, Claude Code, Git, an authenticated `gh` CLI and the project's `AGENTS.md` toolchain. Island Hopper uses Node.js, npm and Playwright with Chromium. The two helpers need Python 3.8+ and use only the standard library.
 
-## Known limits
-
-It's basic on purpose, and it does **not** meet all the [required evidence](../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave). It writes `report.md` and `verify.log`, but:
-
-- the report has no run details (commit, pack version, agent, model)
-- there's no ledger, runtime evidence (screenshots and video) or transcript
-- it doesn't check that the evidence was committed
-- it doesn't raise a Reflection issue
-
-Adding those is the first step for your own pack. After that, try the [stretch goals](../../docs/improving-your-pack.md#stretch-goals).
+- [check_run.py](.apm/skills/deliver-item/scripts/check_run.py) checks the [report](.apm/skills/deliver-item/report-template.md), task list and [ledger](.apm/skills/deliver-item/ledger-template.md) before the evidence commit. It checks local video links and time labels in passing runtime rows. Review the actual frames at each required size and decide which outcomes depend on an assumption.
+- [timing.py](.apm/skills/deliver-item/scripts/timing.py) measures time from the first ledger entry to the evidence commit and separates recorded waits. It excludes any work outside that interval. Get token counts from Claude Code's `/usage`.
