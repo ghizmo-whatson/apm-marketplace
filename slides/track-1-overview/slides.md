@@ -135,7 +135,7 @@ clicks: 4
 <VoyageMap :step="$clicks" />
 
 <!--
-~1:30. Click to sail the boat from island to island; the week's theme appears under the map. Read the themes, not the tasks. Week 3 includes a mystery issue: a new spec nobody has seen, to test whether your pack works on something it wasn't tuned for.
+~1:30. Click to sail the boat from island to island; the week's theme appears under the map. Read the themes, not the tasks. Week 4 includes a mystery issue: a new spec nobody has seen, to test whether your pack works on something it wasn't tuned for.
 -->
 
 ---
@@ -170,7 +170,7 @@ An automated check of your forks against the week's checkpoint, then feedback on
 
 </div>
 
-<div class="note">Between sessions you work in your own forks. Your branches, reflections and pull requests are how we see progress.</div>
+<div class="note">Between sessions you work in your own forks. Your branches, packs and reflections are how we see progress.</div>
 
 <!--
 ~1:30. Monday sets direction, Wednesday unblocks, Friday checks. Wednesday is optional: join if you're stuck, confused or want to talk. Friday's check runs at 4pm on whatever is pushed, so push before then. Between sessions people work on their own forks at their own pace within the week.
@@ -186,9 +186,9 @@ An automated check of your forks against the week's checkpoint, then feedback on
 | Week | Checked on Friday |
 | --- | --- |
 | 🏝️ 1 | Your own pack has delivered your issue |
-| 📜 2 | Typed evidence for every criterion · **baseline grade** |
-| 🛡️ 3 | Before/after numbers, eval results, the mystery issue |
-| 🎉 4 | **Final grade** and your demo |
+| 📜 2 | Typed evidence for every criterion · **baseline run** |
+| 🛡️ 3 | Locked tests, a headless run's numbers, an eval of the grill, the bottle swap |
+| 🎉 4 | **Your grade** and your demo |
 
 </div>
 <div class="checks">
