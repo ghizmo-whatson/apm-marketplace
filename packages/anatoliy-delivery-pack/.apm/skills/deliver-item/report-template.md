@@ -8,10 +8,11 @@ Use this layout for `report.md`. Replace the placeholders and omit the instructi
 - Issue: <issue URL>
 - Pack: <name> v<version>
 - Date: <UTC date>
-- Implementation: <commit 1 ID>
+- Tests: <tests commit ID from tests-commit>
+- Implementation: <implementation commit ID>
 
 ## Clarifications
-<Each question, the decision and who answered where, or permission to assume>
+<Each question, the decision and who answered where, or why you made an assumption>
 
 ## Results
 | Criterion | Result | Evidence type | Evidence |
@@ -21,7 +22,7 @@ Use this layout for `report.md`. Replace the placeholders and omit the instructi
 <Paths and changes>
 
 ## Commands
-<Commands and observed results>
+<Commands and observed results, including the expected failure in [red.log](red.log) and the final pass in [verify.log](verify.log)>
 
 ## Gaps
 <What failed or wasn't verified, why, and any ledger warnings>
@@ -29,7 +30,7 @@ Use this layout for `report.md`. Replace the placeholders and omit the instructi
 
 Read `name` and `version` from the `apm.lock.yaml` dependency whose `deployed_files` includes `.claude/skills/deliver-item/SKILL.md`. Ignore `apm_version`. Use `date -u +%F`. Ask for missing details. Leave usage and intervention counts out.
 
-- Keep each original criterion and its number. Give edge cases and non-functional requirements their own rows. For each clarification add a row starting with `Decision (confirmed)` or `Decision (assumed)` followed by the decision. Include the comment permalink or identify the chat reply. For an assumption record this run's permission.
+- Keep each original criterion and its number. Give edge cases and non-functional requirements their own rows. For each clarification add a row starting with `Decision (confirmed)` or `Decision (assumed)` followed by the decision. Name the spec author and link their answer. For an assumption, explain the choice and cite the open review question or the user's permission to proceed.
 - **Result** is `Not met` if any part failed, otherwise `Not verified` for any gap, otherwise `Met`. Read the gaps back against every pass. A working mechanism alone cannot prove an unobserved outcome.
 - **Evidence type** accepts only `test`, `runtime`, `static` or comma-separated combinations. Cite visible outcomes as `test, runtime` when both were checked. A `runtime`-only row must explain why a test can't cover it. Static checks alone cover code properties only.
 - **Evidence** names the test file and full test name, or specific log lines for static checks. Escape pipes as `\|`.

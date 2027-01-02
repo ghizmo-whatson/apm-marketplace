@@ -1,5 +1,5 @@
 name: anatoliy-delivery-pack
-version: 0.2.11
+version: 0.3.19
 description: "Review a GitHub issue with /grill-spec and deliver it with tests and evidence using /deliver-item."
 author: Cyprus AI Upskilling Program - Agentic Software Delivery
 license: MIT
@@ -10,3 +10,6 @@ targets:
 includes:
   - .apm/skills/deliver-item/
   - .apm/skills/grill-spec/
+  - .apm/agents/test-designer.agent.md
+  - .apm/hooks/
+  - scripts/run-headless.sh

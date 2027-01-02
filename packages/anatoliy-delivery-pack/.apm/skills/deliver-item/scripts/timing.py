@@ -23,6 +23,8 @@ def measure(ledger, end):
             if waiting:
                 raise ValueError("overlapping waits")
             waiting = at
+        elif action.startswith("Assumed ") and not waiting:
+            continue  # An open review question doesn't pause delivery.
         elif action.startswith(("Answer received from ", "Assumed ")):
             if not waiting:
                 raise ValueError("decision without a wait")

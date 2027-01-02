@@ -1,8 +1,9 @@
-"""Check the evidence files before commit 2. Never edit the run."""
+"""Check the evidence files before the evidence commit. Never edit the run."""
 
 import re
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -56,6 +57,21 @@ def table(path, headings):
     return rows
 
 
+def warn_chronology(ledger):
+    """Flag backwards timestamps while preserving the original ledger."""
+    previous = None
+    for line, row in ledger:
+        stamp = row["time (utc)"]
+        try:
+            current = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            print(f"Warning: ledger.md:{line}: invalid UTC timestamp: {stamp}")
+            continue
+        if previous is not None and current < previous:
+            print(f"Warning: ledger.md:{line}: {stamp} precedes {previous_stamp} on line {previous_line}.")
+        previous, previous_stamp, previous_line = current, stamp, line
+
+
 def check_tasks(path, ledger):
     """Checklist errors are fixable. A missing historical row must stay visible."""
     errors = []
@@ -101,6 +117,16 @@ def check_tasks(path, ledger):
 
 def check(folder):
     errors = []
+    roots = [p.as_posix() for p in (Path.cwd(), Path.home()) if p != p.parent]
+    for path in folder.rglob("*"):
+        if path.suffix.lower() not in {".log", ".md", ".txt", ".json"} or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace").replace("\\", "/")
+        for n, line in enumerate(text.splitlines(), 1):
+            if any(root in line for root in roots):
+                errors.append(f"{path.relative_to(folder)}:{n}: replace the local path prefix before committing")
+                break
+
     report = table(folder / "report.md", ("criterion", "result", "evidence type", "evidence"))
     has_video = any(p.suffix.lower() in VIDEO_TYPES and p.is_file() for p in folder.rglob("*"))
     decisions = 0
@@ -120,6 +146,7 @@ def check(folder):
                 errors.append(f"report.md:{n}: missing assumption-bound label in Evidence")
 
     ledger = table(folder / "ledger.md", ("time (utc)", "step", "action", "result"))
+    warn_chronology(ledger)
     assumptions = sum(row["action"].startswith("Assumed ") for _, row in ledger)
     if decisions != assumptions:
         errors.append(f"report.md: expected {assumptions} Decision (assumed) rows, found {decisions}")
